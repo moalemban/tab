@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Vazirmatn } from 'next/font/google';
 import NetworkStatusDetector from '@/components/layout/network-status-detector';
+import PWAInstallPrompt from '@/components/layout/pwa-install-prompt';
 
 const vazirmatn = Vazirmatn({ subsets: ['latin', 'arabic'], variable: '--font-vazirmatn' });
 
@@ -42,6 +43,7 @@ export default function RootLayout({
                 {children}
                 <Toaster />
                 <NetworkStatusDetector />
+                <PWAInstallPrompt />
             </div>
         </ThemeProvider>
       </body>
