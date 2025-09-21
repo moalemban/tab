@@ -23,21 +23,23 @@ const LiveClock = () => {
         };
     }, []);
 
-    if (!isClient) {
-        return null;
-    }
-
-    const formattedTime = time.toLocaleTimeString('fa-IR', {
+    const formattedTime = isClient ? time.toLocaleTimeString('fa-IR', {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: false
-    });
+    }) : '';
 
     return (
-        <div className="flex items-center space-x-2 space-x-reverse bg-background/50 rounded-full px-4 py-2">
-            <Clock className="w-5 h-5 text-primary animate-pulse" />
-            <span className="text-primary text-base font-display font-semibold text-glow">{formattedTime}</span>
+        <div className="flex items-center space-x-2 space-x-reverse bg-background/50 rounded-full px-4 py-2 min-h-[40px]">
+            {isClient ? (
+                <>
+                    <Clock className="w-5 h-5 text-primary animate-pulse" />
+                    <span className="text-primary text-base font-display font-semibold text-glow">{formattedTime}</span>
+                </>
+            ) : (
+                <div className="w-24 h-5" /> // Placeholder to prevent layout shift
+            )}
         </div>
     );
 };
