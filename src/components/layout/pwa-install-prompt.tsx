@@ -8,15 +8,21 @@ import { cn } from '@/lib/utils';
 const PWAInstallPrompt = () => {
   const [installPromptEvent, setInstallPromptEvent] = useState<any>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
       setInstallPromptEvent(event);
-      
-      const lastDismissed = localStorage.getItem('pwaInstallDismissed');
-      if (!lastDismissed) {
+      if (isClient) {
+        const lastDismissed = localStorage.getItem('pwaInstallDismissed');
+        if (!lastDismissed) {
           setIsVisible(true);
+        }
       }
     };
 
@@ -25,10 +31,10 @@ const PWAInstallPrompt = () => {
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     };
-  }, []);
+  }, [isClient]);
 
   useEffect(() => {
-     if (!installPromptEvent) return;
+     if (!installPromptEvent || !isClient) return;
 
      const interval = setInterval(() => {
         const lastDismissed = localStorage.getItem('pwaInstallDismissed');
@@ -36,6 +42,7 @@ const PWAInstallPrompt = () => {
             const timeSinceDismissed = Date.now() - parseInt(lastDismissed, 10);
             if (timeSinceDismissed > 10 * 60 * 1000) { // 10 minutes
                 setIsVisible(true);
+                localStorage.removeItem('pwaInstallDismissed');
             }
         } else {
              setIsVisible(true);
@@ -43,7 +50,7 @@ const PWAInstallPrompt = () => {
      }, 10 * 60 * 1000); // Check every 10 minutes
 
      return () => clearInterval(interval);
-  }, [installPromptEvent]);
+  }, [installPromptEvent, isClient]);
 
   const handleInstallClick = useCallback(async () => {
     if (!installPromptEvent) return;
@@ -66,7 +73,7 @@ const PWAInstallPrompt = () => {
     localStorage.setItem('pwaInstallDismissed', Date.now().toString());
   }, []);
 
-  if (!isVisible || !installPromptEvent) {
+  if (!isClient || !isVisible || !installPromptEvent) {
     return null;
   }
 
