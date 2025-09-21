@@ -157,6 +157,19 @@
     box-shadow: 0 0 12px hsl(var(--primary) / 0.6), 0 0 24px hsl(var(--accent) / 0.6);
   }
 
+  .animate-ellipsis::after {
+    display: inline-block;
+    animation: ellipsis 1.5s infinite;
+    content: " .";
+    width: 1em;
+    text-align: left;
+  }
+
+  @keyframes ellipsis {
+    0% { content: " ."; }
+    33% { content: " .."; }
+    66% { content: " ..."; }
+  }
 
   @keyframes gradientShift {
       0%, 100% { opacity: 1; }
